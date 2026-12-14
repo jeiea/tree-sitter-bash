@@ -1,0 +1,19 @@
+{
+  "name": "@jeiea/tree-sitter-bash",
+  "version": "0.25.1-jeiea.1",
+  "description": "WebAssembly build of tree-sitter-bash with unreleased fixes",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jeiea/tree-sitter-bash.git",
+    "directory": "wasm"
+  },
+  "files": ["tree-sitter-bash.wasm", "LICENSE"],
+  "scripts": {
+    "prepack": "npx --yes tree-sitter-cli@0.27.1 build --wasm -o tree-sitter-bash.wasm .. && cp ../LICENSE ."
+  },
+  "publishConfig": {
+    "access": "public",
+    "tag": "latest"
+  }
+}
