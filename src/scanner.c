@@ -529,6 +529,9 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
                 lexer->result_symbol = EXTGLOB_PATTERN;
                 return true;
             }
+            if (valid_symbols[FILE_DESCRIPTOR] || valid_symbols[HEREDOC_ARROW]) {
+                return false;
+            }
         }
 
         if (valid_symbols[BARE_DOLLAR] && !in_error_recovery(valid_symbols) && scan_bare_dollar(lexer)) {

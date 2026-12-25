@@ -257,6 +257,58 @@ x <x a b c
       (word))))
 
 ===============================
+Lone dashes preserved as arguments before redirects
+===============================
+
+tar xf - 2>&1
+cat -2>out
+deno test - <<EOF
+x
+EOF
+cat -<<EOF
+x
+EOF
+
+---
+
+(program
+  (redirected_statement
+    body: (command
+      name: (command_name
+        (word))
+      argument: (word)
+      argument: (word))
+    redirect: (file_redirect
+      descriptor: (file_descriptor)
+      destination: (number)))
+  (redirected_statement
+    body: (command
+      name: (command_name
+        (word))
+      argument: (number))
+    redirect: (file_redirect
+      destination: (word)))
+  (redirected_statement
+    body: (command
+      name: (command_name
+        (word))
+      argument: (word)
+      argument: (word))
+    redirect: (heredoc_redirect
+      (heredoc_start)
+      (heredoc_body)
+      (heredoc_end)))
+  (redirected_statement
+    body: (command
+      name: (command_name
+        (word))
+      argument: (word))
+    redirect: (heredoc_redirect
+      (heredoc_start)
+      (heredoc_body)
+      (heredoc_end))))
+
+===============================
 File redirects (noclobber override)
 ===============================
 

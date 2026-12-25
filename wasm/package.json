@@ -1,6 +1,6 @@
 {
   "name": "@jeiea/tree-sitter-bash",
-  "version": "0.25.1-jeiea.1",
+  "version": "0.25.1-jeiea.2",
   "description": "WebAssembly build of tree-sitter-bash with unreleased fixes",
   "license": "MIT",
   "repository": {
