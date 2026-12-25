@@ -38,10 +38,84 @@ cat baz | head -n 1
       argument: (number))))
 
 ================================================================================
+Newlines end pipelines of three or more commands
+================================================================================
+
+a | b | c
+cd x && pwd
+a | b | c | d > out
+cd x || pwd
+a |& b |& c
+cd x > out
+
+--------------------------------------------------------------------------------
+
+(program
+  (pipeline
+    (command
+      (command_name
+        (word)))
+    (command
+      (command_name
+        (word)))
+    (command
+      (command_name
+        (word))))
+  (list
+    (command
+      (command_name
+        (word))
+      (word))
+    (command
+      (command_name
+        (word))))
+  (redirected_statement
+    (pipeline
+      (command
+        (command_name
+          (word)))
+      (command
+        (command_name
+          (word)))
+      (command
+        (command_name
+          (word)))
+      (command
+        (command_name
+          (word))))
+    (file_redirect
+      (word)))
+  (list
+    (command
+      (command_name
+        (word))
+      (word))
+    (command
+      (command_name
+        (word))))
+  (pipeline
+    (command
+      (command_name
+        (word)))
+    (command
+      (command_name
+        (word)))
+    (command
+      (command_name
+        (word))))
+  (redirected_statement
+    (command
+      (command_name
+        (word))
+      (word))
+    (file_redirect
+      (word))))
+
+================================================================================
 Lists
 ================================================================================
 
-a | b && c && d; d e f || e g
+a | b | e && c && d; d e f || e g
 
 --------------------------------------------------------------------------------
 
@@ -49,6 +123,9 @@ a | b && c && d; d e f || e g
   (list
     (list
       (pipeline
+        (command
+          (command_name
+            (word)))
         (command
           (command_name
             (word)))
